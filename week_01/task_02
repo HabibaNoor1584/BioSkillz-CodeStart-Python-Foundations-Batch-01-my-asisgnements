@@ -1,1 +1,239 @@
+"""
+==============================================================
+ BioSkillz CodeStart — Python Foundations | Batch 01
+ Task 02: Strings & Conditional Statements
+==============================================================
 
+ Name     : Habiba Noor
+
+
+# ==============================================================
+# PART A: SESSION EXERCISES
+#
+# Session 02 recording (YouTube playlist): https://youtube.com/playlist?list=PLOMPeCDSq-kc&si=uY9I27bFj8yUqc00
+# ==============================================================
+
+# --------------------------------------------------------------
+# Exercise 1: Pridict the output
+# --------------------------------------------------------------
+
+print("python"[1:4]) -------- yth
+print("banana".count(an)) ------ 2
+print("Hello"[-1]) -------- o
+print("Zebra" < "apple") -------- True
+print(5>3 and 2>4) ------- False
+print(not"") --------- True
+
+# --------------------------------------------------------------
+# Exercise 2: Find and fix bugs
+# --------------------------------------------------------------
+
+marks = int(input("Marks: "))
+if marks >= 50  -------------- colon is missing
+    print("Pass")
+else:
+print("Fail") ------------indentation
+
+answer = input("Again? ") ------------ there should be .lower() to minimize the sk of wrong answers as Yes cant be rea, case sensitive
+if answer = "yes": ------------ there hsould be == here
+    print("Restarting...")
+
+# --------------------------------------------------------------
+# Exercise 3: Student Grader
+# --------------------------------------------------------------
+
+name = input("your name:").title()
+marks_text = input("obtained marks:")
+
+if marks_text.isdigit():
+  marks=int(marks_text)
+  if marks >= 90:
+    Grade = "Grade A"
+  elif marks >= 80:
+    Grade = "Grade B"
+  elif marks >= 70:
+    Grade = "Grade C"
+  elif marks >= 60:
+    Grade = "Grade D"
+  else:
+    Grade ="Fail (F)"
+  print(f"{name} scored {marks_text}/100 and grade is {Grade}")
+
+else:
+  print("write your marks in digits")
+
+# ==============================================================
+# PART B: TASKS
+# ==============================================================
+
+# --------------------------------------------------------------
+# Task 1: Name Formatter (String Methods)
+#
+# Ask the user to enter their full name. Then print:
+#   - the name in uppercase          (use upper())
+#   - the name in lowercase          (use lower())
+#   - the name in title case         (use title())
+#   - the total number of characters, including spaces (use len())
+#   - how many times the letter "a" appears (use count())
+#
+# Example output:
+#   Enter your full name: ayesha khan
+#   Uppercase: AYESHA KHAN
+#   Lowercase: ayesha khan
+#   Title case: Ayesha Khan
+#   Total characters: 11
+#   Number of 'a': 3
+# --------------------------------------------------------------
+
+name = input("Write your name:")
+print(name.upper())
+print(name.lower())
+print(name.title())
+print(len(name))
+print(name.count("a"))
+
+# --------------------------------------------------------------
+# Task 2: Email Breakdown (Indexing and Slicing)
+#
+# Ask the user to enter an email address. Then print:
+#   - the first character               (use indexing)
+#   - the last character                (use negative indexing)
+#   - the position of "@"               (use find())
+#   - the username, the part before "@" (use slicing)
+#   - the domain, the part after "@"    (use slicing)
+#   - whether it is a Gmail address     (use endswith())
+#
+# Hint: Save the position of "@" in a variable first, then use
+# it inside your slices.
+#
+# Example output:
+#   Enter your email: ali.khan@gmail.com
+#   First character: a
+#   Last character: m
+#   Position of @: 8
+#   Username: ali.khan
+#   Domain: gmail.com
+#   Gmail address: True
+# --------------------------------------------------------------
+
+email = input("Enter your email address: ?")
+print(email[0])
+print(email[-1])
+print(email.find("@"))
+at_email=email.find("@")
+print(email[:at_email])
+print(email[at_email:])
+print(email.endswith(".com"))
+
+# --------------------------------------------------------------
+# Task 3: Report Card (f-strings and Typecasting)
+#
+# Ask the user for their name and their marks in three
+# subjects, each out of 100. Convert the marks to floats.
+# Calculate the total and the percentage, then print a short
+# report using f-strings. Show the percentage with exactly
+# 2 decimal places.
+#
+#   Percentage = (Total / 300) * 100
+#
+# Hint: {percentage:.2f} shows a number with 2 decimal places.
+#
+# Example output:
+#   Enter your name: Sara
+#   Enter marks for Subject 1: 78
+#   Enter marks for Subject 2: 85.5
+#   Enter marks for Subject 3: 90
+#   ----- Report Card -----
+#   Name: Sara
+#   Total: 253.5 out of 300
+#   Percentage: 84.50%
+# --------------------------------------------------------------
+
+name = input("Your good name?")
+sci = float(input("obtained marks in science?"))
+eng = float(input("Obtained marks in english"))
+maths = float(input("obtained marks in math"))
+obtained_marks = sci+eng+maths
+percent = (obtained_marks * 100) / 300
+percentage = round(percent,2)
+
+print("-"*5, "Report Card", "-"*5)
+print(f"Name: {name}")
+print(f" Total: {obtained_marks} out of 300" ) 
+print(f"Percentage: {percentage}%")
+print("-"* 25)
+
+# --------------------------------------------------------------
+# Task 4: Grade Calculator (if, elif and else)
+#
+# Ask the user to enter their marks (0 to 100) and convert them
+# to an integer. Print their grade using this scale:
+#
+#   85 to 100  ->  A
+#   70 to 84   ->  B
+#   55 to 69   ->  C
+#   40 to 54   ->  D
+#   0 to 39    ->  F
+#
+# If the marks are below 0 or above 100, print "Invalid marks".
+#
+# Hint: Check for invalid marks first.
+#
+# Example output 1:
+#   Enter your marks: 72
+#   Grade: B
+#
+# Example output 2:
+#   Enter your marks: 105
+#   Invalid marks
+# --------------------------------------------------------------
+
+# Your code here
+
+
+
+# --------------------------------------------------------------
+# Task 5: Login Checker (Nested Conditions)
+#
+# The correct login details are:
+#   username: codestart
+#   password: python123
+#
+# Ask the user for a username and a password.
+#   - The username should NOT be case-sensitive, and extra
+#     spaces should be ignored. (Use strip() and lower().)
+#   - The password IS case-sensitive.
+#
+# Use a nested if statement:
+#   - If the username is correct, check the password:
+#       correct password -> "Login successful. Welcome to CodeStart!"
+#       wrong password   -> "Incorrect password. Please try again."
+#   - If the username is wrong -> "Username not found."
+#
+# Example output 1:
+#   Enter username:   CodeStart
+#   Enter password: python123
+#   Login successful. Welcome to CodeStart!
+#
+# Example output 2:
+#   Enter username: codestart
+#   Enter password: Python123
+#   Incorrect password. Please try again.
+#
+# Example output 3:
+#   Enter username: student
+#   Enter password: python123
+#   Username not found.
+# --------------------------------------------------------------
+
+# Your code here
+
+
+
+# ==============================================================
+# Before you submit, check that:
+#   [ ] Your name is written at the top of this file
+#   [ ] The file is saved as yourname_task_02.py
+#   [ ] The whole file runs without errors
+#   [ ] Your output matches the examples
+# ==============================================================
